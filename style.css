@@ -1,0 +1,417 @@
+/* --- ZÁKLADNÍ NASTAVENÍ --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212; /* Tmavá šedá */
+    color: #e0e0e0; /* Světle šedý text */
+    line-height: 1.6;
+}
+
+html {
+    scroll-behavior: smooth; /* Plynulý posun při kliknutí v menu */
+}
+
+/* --- PROMĚNNÉ PRO BARVY --- */
+:root {
+    --kobalt-blue: #0047AB; 
+    --kobalt-hover: #005BD4;
+    --card-bg: #1E1E1E;
+}
+
+/* --- HLAVIČKA A MENU --- */
+header {
+    background-color: rgba(18, 18, 18, 0.95);
+    padding: 1rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--kobalt-blue);
+    z-index: 1000;
+}
+
+/* --- NOVÉ LOGO A HLAVIČKA --- */
+header {
+    background-color: rgba(18, 18, 18, 0.95);
+    padding: 0.5rem 2rem; /* Trochu menší odsazení, logo je velké */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--kobalt-blue);
+    z-index: 1000;
+    backdrop-filter: blur(10px); /* Moderní efekt rozmazání pozadí pod menu */
+}
+
+/* Obal pro logo a text */
+.logo-container {
+    display: flex;
+    align-items: center; /* Zarovná čtverec a text na střed výšky */
+    gap: 15px; /* Mezera mezi čtvercem a textem */
+    text-decoration: none; /* Zruší podtržení odkazu */
+}
+
+/* Samotný obrázek (čtverec) */
+.logo-icon {
+    height: 55px; /* Dost velké, aby bylo čitelné "27" */
+    width: 55px;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* "Pružný" efekt */
+}
+
+/* Textová část */
+.logo-text {
+    display: flex;
+    flex-direction: column; /* Kobalt a Tech pod sebou nebo vedle? Zkusme vedle */
+    flex-direction: row; 
+    gap: 8px;
+    align-items: baseline;
+}
+
+.brand-name {
+    font-size: 1.8rem;
+    font-weight: 800; /* Extra tučné */
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.brand-sub {
+    font-size: 1.8rem;
+    font-weight: 300; /* Tenké písmo pro "TECH" - vypadá to elegantně */
+    color: var(--kobalt-blue); /* Modrá barva pro Tech */
+}
+
+/* --- EFEKTY PŘI NAJETÍ MYŠÍ NA LOGO --- */
+.logo-container:hover .logo-icon {
+    transform: scale(1.1) rotate(5deg); /* Zvětší se a mírně pootočí */
+    filter: drop-shadow(0 0 10px rgba(0, 71, 171, 0.8)); /* Modrá záře */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--kobalt-blue);
+}
+
+/* --- HERO SEKCE --- */
+.hero {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=2000&auto=format&fit=crop'); 
+    background-size: cover;
+    background-position: center;
+    margin-top: 60px;
+    padding: 20px;
+}
+/* Poznámka: Dal jsem tam pro efekt odkaz na reálný obrázek pozadí z fotobanky Unsplash */
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #fff;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #ddd;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.btn-main {
+    background-color: var(--kobalt-blue);
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-main:hover {
+    background-color: var(--kobalt-hover);
+}
+
+/* --- OBECNÝ KONTEJNER A NADPISY --- */
+.container {
+    max-width: 900px;
+    margin: 4rem auto;
+    padding: 0 20px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: var(--kobalt-blue);
+}
+
+/* --- KARTY SLUŽEB --- */
+.services-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--kobalt-blue);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+    color: #fff;
+    font-size: 1.4rem;
+}
+
+.service-intro {
+    color: #aaa;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+/* Stylování seznamu odrážek */
+.service-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.service-list li {
+    margin-bottom: 8px;
+    padding-left: 25px;
+    position: relative;
+    font-size: 0.95rem;
+}
+
+.service-list li::before {
+    content: "➤";
+    color: var(--kobalt-blue);
+    position: absolute;
+    left: 0;
+    top: 3px;
+    font-size: 0.8rem;
+}
+
+/* --- RECENZE --- */
+.reviews-section {
+    background-color: #1a1a1a;
+    padding: 4rem 0;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responzivní mřížka */
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.review-card {
+    background-color: #121212;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+.review-text {
+    font-style: italic;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.review-author {
+    color: var(--kobalt-blue);
+    font-weight: bold;
+    text-align: right;
+}
+
+/* --- FAQ --- */
+.faq-section {
+    padding-bottom: 4rem;
+}
+
+.faq-item {
+    background-color: #1E1E1E;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border-left: 3px solid #555;
+}
+
+.faq-item h4 {
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+/* --- PATIČKA --- */
+footer {
+    background-color: #050505;
+    text-align: center;
+    padding: 3rem 1rem;
+    border-top: 2px solid var(--kobalt-blue);
+}
+
+.contact-info {
+    margin: 2rem 0;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+}
+
+.copyright {
+    font-size: 0.8rem;
+    color: #555;
+}
+
+/* --- GALERIE --- */
+.gallery-section {
+    background-color: #151515; /* Trochu jiná černá pro oddělení */
+    padding: 4rem 0;
+}
+
+.gallery-grid {
+    display: grid;
+    /* Automaticky seřadí obrázky vedle sebe podle velikosti obrazovky */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative; /* Aby text mohl být "uvnitř" obrázku */
+    overflow: hidden; /* Ořízne obrázek, když se při zoomu zvětší */
+    border-radius: 8px;
+    border: 1px solid #333;
+    height: 250px; /* Pevná výška všech karet */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Zajistí, že se fotka nedeformuje */
+    transition: transform 0.5s ease; /* Plynulý efekt */
+}
+
+/* Efekt při najetí myší: Zoom */
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Popisek přes obrázek (dole) */
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Průhledné černé pozadí */
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-bottom: 3px solid var(--kobalt-blue); /* Modrý proužek dole */
+}
+
+/* --- SCROLL ANIMACE --- */
+.reveal {
+    opacity: 0; /* Prvek je neviditelný */
+    transform: translateY(50px); /* Prvek je posunutý o 50px dolů */
+    transition: all 0.8s ease-out; /* Animace trvá 0.8 sekundy a je plynulá */
+}
+
+/* Tuto třídu přidá JavaScript, jakmile bude prvek vidět */
+.reveal.active {
+    opacity: 1; /* Zviditelní se */
+    transform: translateY(0); /* Vyjede zpět na své původní místo */
+}
+
+/* --- MOBILNÍ MENU (RESPONZIVITA) --- */
+
+/* 1. Základní styl hamburgeru (na PC je schovaný) */
+.hamburger {
+    display: none; /* Na PC ho nechceme vidět */
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    background-color: white; /* Bílé čárky */
+}
+
+/* 2. Pravidla pro mobily (obrazovky menší než 768px) */
+@media (max-width: 768px) {
+    
+    /* Zobrazíme hamburger */
+    .hamburger {
+        display: block; 
+    }
+
+    /* Schováme hamburgeru aktivitu, když je menu otevřené (změní se na křížek) */
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0; /* Prostřední čárka zmizí */
+    }
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg); /* První se otočí */
+    }
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg); /* Třetí se otočí */
+    }
+
+    /* Upravíme menu, aby nebylo v řádku, ale vyjíždělo z boku */
+    .nav-menu {
+        position: fixed;
+        left: -100%; /* Schované vlevo mimo obrazovku */
+        top: 70px; /* Posunuté pod hlavičku */
+        flex-direction: column; /* Položky pod sebou */
+        background-color: #121212; /* Tmavé pozadí */
+        width: 100%;
+        text-align: center;
+        transition: 0.3s; /* Plynulý výjezd */
+        padding: 20px 0;
+        border-bottom: 2px solid var(--kobalt-blue);
+        box-shadow: 0 10px 10px rgba(0,0,0,0.5);
+    }
+
+    .nav-menu.active {
+        left: 0; /* Menu vyjede na obrazovku */
+    }
+
+    .nav-menu li {
+        margin: 20px 0;
+    }
+}
